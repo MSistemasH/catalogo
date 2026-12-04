@@ -1,0 +1,132 @@
+<!-- ===================== SOBRE NOSOTROS MH HOME DESIGN (pegar completo en el bloque HTML) ===================== -->
+<div id="mhn">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+    #mhn{--naranja:#F37021;--negro:#0b0b0b;--blanco:#ffffff;
+      font-family:'Poppins',system-ui,Arial,sans-serif;background:var(--negro);color:var(--blanco);
+      padding:56px 16px 60px;box-sizing:border-box;width:100%;}
+    #mhn *{box-sizing:border-box;margin:0;padding:0;}
+    #mhn .mhn-in{max-width:1180px;margin:0 auto;}
+    #mhn .mhn-head{text-align:center;margin-bottom:30px;}
+    #mhn .mhn-head h2{font-size:clamp(26px,4vw,40px);font-weight:800;font-style:italic;letter-spacing:.5px;text-transform:uppercase;}
+    #mhn .mhn-head h2 span{color:var(--naranja);}
+    #mhn .mhn-line{width:90px;height:4px;background:var(--naranja);margin:14px auto 0;border-radius:2px;}
+    #mhn .mhn-intro{max-width:980px;margin:0 auto 44px;text-align:center;}
+    #mhn .mhn-intro p{font-size:16px;font-weight:300;line-height:1.8;color:#e6e6e6;margin-bottom:14px;}
+    #mhn .mhn-intro b{color:var(--naranja);font-weight:600;}
+    #mhn .mhn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+    #mhn .mhn-card{background:#151515;border-radius:14px;overflow:hidden;border-bottom:5px solid var(--naranja);
+      display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease;}
+    #mhn .mhn-card:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(243,112,33,.25);}
+    #mhn .mhn-img{position:relative;height:230px;overflow:hidden;background:linear-gradient(135deg,#2a2a2a,#111);}
+    #mhn .mhn-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+    #mhn .mhn-card:hover .mhn-img img{transform:scale(1.07);}
+    #mhn .mhn-img .mhn-ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#555;font-size:14px;text-align:center;padding:16px;}
+    #mhn .mhn-img.mhn-noimg .mhn-ph{display:flex;}
+    #mhn .mhn-img.mhn-noimg img{display:none;}
+    #mhn .mhn-num{position:absolute;left:0;top:0;background:var(--naranja);color:var(--negro);font-weight:800;font-size:22px;
+      padding:8px 16px;border-bottom-right-radius:12px;}
+    #mhn .mhn-body{padding:26px 26px 30px;flex:1;}
+    #mhn .mhn-body h3{font-size:21px;font-weight:800;line-height:1.2;margin-bottom:6px;}
+    #mhn .mhn-bar{width:46px;height:3px;background:var(--naranja);border-radius:2px;margin-bottom:16px;transition:width .35s ease;}
+    #mhn .mhn-card:hover .mhn-bar{width:90px;}
+    #mhn .mhn-body p{font-size:14.5px;font-weight:300;line-height:1.75;color:#dcdcdc;}
+    #mhn .mhn-body b{color:var(--naranja);font-weight:600;}
+    /* Animaci&#243;n al aparecer */
+    #mhn .mhn-rev{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+    #mhn .mhn-rev.mhn-vis{opacity:1;transform:none;}
+    @media(max-width:900px){
+      #mhn .mhn-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;}
+      #mhn .mhn-intro p{font-size:15px;text-align:left;}
+    }
+  </style>
+
+  <div class="mhn-in">
+    <div class="mhn-head mhn-rev">
+      <h2>Sobre <span>Nosotros</span></h2>
+      <div class="mhn-line"></div>
+    </div>
+
+    <div class="mhn-intro mhn-rev">
+      <p>En <b>MH HOME DESIGN</b> nos especializamos en brindar soluciones integrales en materiales para la construcci&#243;n, carpinter&#237;a y remodelaci&#243;n. Comercializamos maderas seleccionadas como pino y cedro, triplays de alta calidad, lambrines y placas de PVC dise&#241;ados para resistir y destacar en proyectos industriales, comerciales y residenciales.</p>
+      <p>Contamos con un amplio cat&#225;logo de herramientas, productos qu&#237;micos y accesorios de primera l&#237;nea. Nuestro objetivo es ser el aliado de confianza para carpinteros, constructores y familias, ofreciendo respuestas pr&#225;cticas para fabricar, instalar, remodelar y dar un acabado excepcional a cualquier espacio.</p>
+    </div>
+
+    <div class="mhn-grid">
+
+      <!-- ====== 1 ====== -->
+      <div class="mhn-card mhn-rev">
+        <div class="mhn-img">
+          <img src="https://cdn.jsdelivr.net/gh/MSistemasH/catalogo@main/img/quienes-somos.jpg" alt="Qui&#233;nes somos">
+          <div class="mhn-ph">Imagen: Qui&#233;nes somos</div>
+          <div class="mhn-num">01</div>
+        </div>
+        <div class="mhn-body">
+          <h3>Qui&#233;nes somos</h3>
+          <div class="mhn-bar"></div>
+          <p>En <b>MH HOME DESIGN</b> somos una empresa dedicada a ofrecer soluciones integrales en materiales para la construcci&#243;n, carpinter&#237;a y remodelaci&#243;n. Nos especializamos en la distribuci&#243;n de maderas seleccionadas como pino y cedro, triplays de alta calidad, lambrines y placas de PVC. Nuestro compromiso es acompa&#241;ar a profesionales e individuos proporcionando productos funcionales que transforman y dan acabado a todo tipo de espacios industriales y residenciales.</p>
+        </div>
+      </div>
+
+      <!-- ====== 2 ====== -->
+      <div class="mhn-card mhn-rev">
+        <div class="mhn-img">
+          <img src="https://cdn.jsdelivr.net/gh/MSistemasH/catalogo@main/img/soluciones.jpg" alt="Soluciones para cada proyecto">
+          <div class="mhn-ph">Imagen: Soluciones para cada proyecto</div>
+          <div class="mhn-num">02</div>
+        </div>
+        <div class="mhn-body">
+          <h3>Soluciones para cada proyecto</h3>
+          <div class="mhn-bar"></div>
+          <p>Entendemos que cada obra tiene necesidades &#250;nicas, por lo que contamos con un cat&#225;logo vers&#225;til dise&#241;ado para abarcar todas las etapas de tu trabajo. Ofrecemos desde materiales estructurales y de revestimiento hasta una amplia gama de herramientas, insumos qu&#237;micos y accesorios esenciales. Ya sea que busques fabricar, instalar, remodelar o realizar tareas de mantenimiento, brindamos respuestas pr&#225;cticas para hacer realidad tus proyectos de construcci&#243;n y mejora del hogar.</p>
+        </div>
+      </div>
+
+      <!-- ====== 3 ====== -->
+      <div class="mhn-card mhn-rev">
+        <div class="mhn-img">
+          <img src="https://cdn.jsdelivr.net/gh/MSistemasH/catalogo@main/img/calidad.jpg" alt="Calidad y servicio">
+          <div class="mhn-ph">Imagen: Calidad y Servicio</div>
+          <div class="mhn-num">03</div>
+        </div>
+        <div class="mhn-body">
+          <h3>Calidad y Servicio</h3>
+          <div class="mhn-bar"></div>
+          <p>Nos distingue la b&#250;squeda constante de la excelencia en cada uno de nuestros insumos, seleccionando materiales resistentes y duraderos que garantizan resultados de alto nivel. A la calidad de nuestro cat&#225;logo sumamos una atenci&#243;n enfocada en orientarte, asegurando que encuentres exactamente lo adecuado para tus requerimientos de fabricaci&#243;n y acabado, con la practicidad y respaldo que tu inversi&#243;n merece.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById("mhn");
+
+  // Si una imagen no carga, se muestra un recuadro con el nombre
+  root.querySelectorAll(".mhn-img img").forEach(function(img){
+    var box = img.parentNode;
+    if(img.complete && img.naturalWidth === 0) box.classList.add("mhn-noimg");
+    img.addEventListener("error", function(){ box.classList.add("mhn-noimg"); });
+  });
+
+  // Animaci\u00f3n: los elementos aparecen al bajar hasta ellos
+  var els = root.querySelectorAll(".mhn-rev");
+  if(!("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("mhn-vis"); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var t = en.target; t.classList.add("mhn-vis"); io.unobserve(t);
+        // al terminar la animaci\u00f3n se quita, para que el efecto al pasar el mouse sea inmediato
+        setTimeout(function(){ t.classList.remove("mhn-rev", "mhn-vis"); t.style.transitionDelay = ""; }, 1200);
+      }
+    });
+  }, {threshold:0.15});
+  els.forEach(function(e, k){
+    if(e.classList.contains("mhn-card")) e.style.transitionDelay = (k % 3) * 0.15 + "s";
+    io.observe(e);
+  });
+})();
+</script>
+<!-- ===================== FIN SOBRE NOSOTROS ===================== -->
