@@ -1,0 +1,254 @@
+<!-- ===================== VISOR PDF (pegar completo en el bloque HTML) ===================== -->
+<div id="pdfv-sec">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+    #pdfv-sec{font-family:'Poppins',system-ui,Arial,sans-serif;background:#0b0b0b;color:#fff;padding:56px 16px 64px;box-sizing:border-box;width:100%;}
+    #pdfv-sec .pdfv-head{text-align:center;margin:0 auto 34px;max-width:760px;}
+    #pdfv-sec .pdfv-head h2{margin:0;font-size:clamp(26px,4vw,40px);font-weight:800;font-style:italic;letter-spacing:.5px;text-transform:uppercase;color:#fff;}
+    #pdfv-sec .pdfv-head h2 span{color:#F37021;}
+    #pdfv-sec .pdfv-hline{width:90px;height:4px;background:#F37021;margin:14px auto 0;border-radius:2px;}
+    #pdfv-sec .pdfv-head p{margin:16px 0 0;color:#cfcfcf;font-weight:300;font-size:15.5px;line-height:1.7;}
+    #pdfv-sec .pdfv-wrap{max-width:1180px;margin:0 auto;}
+  </style>
+  <div class="pdfv-head">
+    <h2>Nuestro <span>Cat&#225;logo</span></h2>
+    <div class="pdfv-hline"></div>
+    <!-- Frase opcional: puedes cambiarla o borrarla -->
+    <p>Consulta todos nuestros productos. Usa el &#237;ndice para ir directo a cada secci&#243;n o desc&#225;rgalo para verlo cuando quieras.</p>
+  </div>
+  <div class="pdfv-wrap">
+<div id="pdfv-app">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+    #pdfv-app{--nar:#F37021;--neg:#0b0b0b;--gris:#151515;--borde:#2a2a2a;
+      font-family:'Poppins',system-ui,Arial,sans-serif;border:2px solid var(--nar);border-radius:14px;overflow:hidden;
+      background:var(--neg);color:#fff;max-width:100%;}
+    #pdfv-app *{box-sizing:border-box;}
+    #pdfv-app .pdfv-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;background:var(--neg);border-bottom:4px solid var(--nar);}
+    #pdfv-app button{border:2px solid var(--nar);background:transparent;border-radius:8px;padding:6px 11px;cursor:pointer;
+      font-family:inherit;font-size:14px;font-weight:600;line-height:1;color:var(--nar);transition:background .2s,color .2s;}
+    #pdfv-app button:hover{background:var(--nar);color:var(--neg);}
+    #pdfv-app button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--nar);}
+    #pdfv-app #pdfv-btnIdx{background:var(--nar);color:var(--neg);}
+    #pdfv-app #pdfv-btnIdx:hover{background:#fff;border-color:#fff;}
+    #pdfv-app input[type=number]{width:62px;padding:5px;border:2px solid var(--nar);border-radius:8px;font-family:inherit;
+      font-size:14px;font-weight:600;text-align:center;background:var(--gris);color:#fff;}
+    #pdfv-app .pdfv-sep{flex:1;}
+    #pdfv-app .pdfv-txt{font-size:14px;color:#ddd;}
+    #pdfv-app .pdfv-txt b{color:var(--nar);}
+    #pdfv-app .pdfv-body{display:flex;height:80vh;min-height:420px;}
+    #pdfv-app .pdfv-side{width:280px;flex-shrink:0;overflow:auto;background:var(--gris);border-right:1px solid var(--borde);padding:10px 6px;}
+    #pdfv-app .pdfv-side.pdfv-hide{display:none;}
+    #pdfv-app .pdfv-side h4{margin:4px 8px 12px;padding-bottom:8px;font-size:14px;font-weight:800;font-style:italic;text-transform:uppercase;
+      letter-spacing:1px;color:#fff;border-bottom:3px solid var(--nar);}
+    #pdfv-app .pdfv-side ul{list-style:none;margin:0;padding-left:12px;}
+    #pdfv-app .pdfv-side > ul{padding-left:0;}
+    #pdfv-app .pdfv-item{display:flex;align-items:flex-start;gap:2px;}
+    #pdfv-app .pdfv-tog{border:0!important;background:none!important;padding:4px 2px!important;width:18px;font-size:11px!important;color:var(--nar)!important;}
+    #pdfv-app .pdfv-link{flex:1;text-align:left;border:0!important;background:none;padding:6px 8px!important;font-size:13.5px!important;
+      font-weight:400!important;border-radius:6px!important;color:#e6e6e6!important;line-height:1.3!important;}
+    #pdfv-app .pdfv-link:hover{background:#262626!important;color:var(--nar)!important;}
+    #pdfv-app .pdfv-link.pdfv-on{background:var(--nar)!important;color:var(--neg)!important;font-weight:600!important;}
+    #pdfv-app .pdfv-closed > ul{display:none;}
+    #pdfv-app .pdfv-view{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:18px;background:#1e1e1e;}
+    #pdfv-app canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.6);display:block;}
+    #pdfv-app .pdfv-msg{padding:40px;color:#ddd;font-size:15px;text-align:center;}
+    #pdfv-app .pdfv-side::-webkit-scrollbar,#pdfv-app .pdfv-view::-webkit-scrollbar{width:10px;height:10px;}
+    #pdfv-app .pdfv-side::-webkit-scrollbar-thumb,#pdfv-app .pdfv-view::-webkit-scrollbar-thumb{background:var(--nar);border-radius:10px;}
+    #pdfv-app .pdfv-side::-webkit-scrollbar-track,#pdfv-app .pdfv-view::-webkit-scrollbar-track{background:var(--neg);}
+    @media(max-width:700px){
+      #pdfv-app .pdfv-side{position:absolute;z-index:5;height:80vh;box-shadow:6px 0 16px rgba(0,0,0,.6);}
+      #pdfv-app .pdfv-body{position:relative;}
+      #pdfv-app .pdfv-sep{display:none;}
+    }
+  </style>
+
+  <div class="pdfv-bar">
+    <button id="pdfv-btnIdx" title="Mostrar/ocultar &#237;ndice">&#9776; &#205;ndice</button>
+    <button id="pdfv-first" title="Primera p&#225;gina">&#9198;</button>
+    <button id="pdfv-prev" title="Anterior">&#9664;</button>
+    <span class="pdfv-txt">P&#225;gina</span>
+    <input id="pdfv-num" type="number" min="1" value="1">
+    <span class="pdfv-txt">de <b id="pdfv-total">&#8211;</b></span>
+    <button id="pdfv-next" title="Siguiente">&#9654;</button>
+    <button id="pdfv-last" title="&#218;ltima p&#225;gina">&#9197;</button>
+    <span class="pdfv-sep"></span>
+    <button id="pdfv-zout" title="Alejar">&#8722;</button>
+    <span class="pdfv-txt" id="pdfv-zlbl">100%</span>
+    <button id="pdfv-zin" title="Acercar">+</button>
+    <button id="pdfv-fit" title="Ajustar al ancho">&#8596; Ajustar</button>
+    <a id="pdfv-dl" href="#" download><button title="Descargar PDF">&#11015;</button></a>
+  </div>
+
+  <div class="pdfv-body">
+    <nav class="pdfv-side" id="pdfv-side"><h4>&#205;ndice</h4><div id="pdfv-toc" class="pdfv-txt" style="padding:0 8px">Cargando&#8230;</div></nav>
+    <div class="pdfv-view" id="pdfv-view"><div class="pdfv-msg" id="pdfv-msg">Cargando documento&#8230;</div><canvas id="pdfv-canvas" style="display:none"></canvas></div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  /* ============ CONFIGURACI\u00d3N ============ */
+  var PDF_URL = "https://cdn.jsdelivr.net/gh/MSistemasH/catalogo@main/catalogo-mh.pdf";
+  /* ====================================== */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var lib = window.pdfjsLib;
+  if(!lib){ $("pdfv-msg").textContent = "No se pudo cargar la librer\u00eda PDF.js."; return; }
+  lib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  var pdf = null, page = 1, scale = 1, fitMode = true, task = null, pending = null;
+  var canvas = $("pdfv-canvas"), ctx = canvas.getContext("2d"), view = $("pdfv-view");
+  var tocLinks = [];  // {el, page}
+  var lastOn = null, destPromises = [];
+
+  $("pdfv-dl").href = PDF_URL;
+
+  function render(n){
+    if(task){ pending = n; return; }
+    pdf.getPage(n).then(function(p){
+      var base = p.getViewport({scale:1});
+      if(fitMode){ scale = Math.max(0.3, (view.clientWidth - 34) / base.width); }
+      var vp = p.getViewport({scale:scale}), dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(vp.width * dpr); canvas.height = Math.floor(vp.height * dpr);
+      canvas.style.width = Math.floor(vp.width) + "px"; canvas.style.height = Math.floor(vp.height) + "px";
+      task = p.render({canvasContext:ctx, viewport:vp, transform: dpr !== 1 ? [dpr,0,0,dpr,0,0] : null});
+      return task.promise;
+    }).then(function(){
+      task = null;
+      if(pending !== null){ var x = pending; pending = null; render(x); }
+    }).catch(function(){ task = null; });
+    page = n; view.scrollTop = 0; updateUI();
+  }
+
+  function go(n){
+    if(!pdf) return;
+    n = Math.min(Math.max(1, parseInt(n,10) || 1), pdf.numPages);
+    render(n);
+  }
+
+  function updateUI(){
+    $("pdfv-num").value = page;
+    $("pdfv-prev").disabled = $("pdfv-first").disabled = page <= 1;
+    $("pdfv-next").disabled = $("pdfv-last").disabled = page >= pdf.numPages;
+    $("pdfv-zlbl").textContent = Math.round(scale * 100) + "%";
+    // resalta en el \u00edndice la secci\u00f3n actual (la \u00faltima cuyo inicio <= p\u00e1gina actual)
+    var best = null;
+    tocLinks.forEach(function(t){ t.el.classList.remove("pdfv-on"); if(t.page && t.page <= page && (!best || t.page > best.page)) best = t; });
+    if(best && best.el !== lastOn){
+      lastOn = best.el; best.el.classList.add("pdfv-on");
+      // abre la categor\u00eda que lo contiene y recorre el \u00edndice hasta ah\u00ed
+      var li = best.el.closest("li").parentNode.closest("li");
+      while(li){ li.classList.remove("pdfv-closed"); var t = li.querySelector(".pdfv-tog"); if(t) t.textContent = "\u25be"; li = li.parentNode.closest("li"); }
+      var side = $("pdfv-side"), r = best.el.getBoundingClientRect(), rs = side.getBoundingClientRect();
+      if(r.top < rs.top + 40 || r.bottom > rs.bottom - 10) side.scrollTop += r.top - rs.top - 60;
+    } else if(best){ best.el.classList.add("pdfv-on"); }
+  }
+
+  function zoom(f){ fitMode = false; scale = Math.min(4, Math.max(0.3, scale * f)); render(page); }
+
+  // Convierte un destino del \u00edndice del PDF en n\u00famero de p\u00e1gina
+  function destToPage(dest){
+    var p = typeof dest === "string" ? pdf.getDestination(dest) : Promise.resolve(dest);
+    return p.then(function(d){
+      if(!d) return null;
+      var ref = d[0];
+      if(typeof ref === "number") return ref + 1;
+      return pdf.getPageIndex(ref).then(function(i){ return i + 1; });
+    }).catch(function(){ return null; });
+  }
+
+  function buildList(items){
+    var ul = document.createElement("ul");
+    items.forEach(function(it){
+      var li = document.createElement("li"), row = document.createElement("div");
+      row.className = "pdfv-item";
+      var tog = document.createElement("button"); tog.className = "pdfv-tog";
+      var a = document.createElement("button"); a.className = "pdfv-link";
+      a.textContent = it.title; a.title = it.title;
+      row.appendChild(tog); row.appendChild(a); li.appendChild(row);
+      var entry = {el:a, page:it.page || null};
+      tocLinks.push(entry);
+      if(it.dest !== undefined){
+        destPromises.push(destToPage(it.dest).then(function(n){ entry.page = n; if(n) a.title = it.title + " (p\u00e1g. " + n + ")"; }));
+      }
+      a.onclick = function(){
+        if(entry.page){ go(entry.page); if(window.innerWidth <= 700) $("pdfv-side").classList.add("pdfv-hide"); }
+        else if(it.url){ window.open(it.url, "_blank"); }
+      };
+      if(it.items && it.items.length){
+        tog.textContent = "\u25b8"; li.classList.add("pdfv-closed");   // categor\u00edas cerradas al inicio
+        li.appendChild(buildList(it.items));
+        tog.onclick = function(){ li.classList.toggle("pdfv-closed"); tog.textContent = li.classList.contains("pdfv-closed") ? "\u25b8" : "\u25be"; };
+      } else { tog.style.visibility = "hidden"; tog.textContent = "\u2022"; }
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function buildTOC(){
+    pdf.getOutline().then(function(outline){
+      var box = $("pdfv-toc"); box.innerHTML = ""; box.style.padding = "0";
+      if(outline && outline.length){
+        box.appendChild(buildList(outline));
+      } else {
+        // El PDF no trae marcadores: se genera un \u00edndice por p\u00e1ginas
+        var items = [];
+        for(var i = 1; i <= pdf.numPages; i++) items.push({title:"P\u00e1gina " + i, page:i});
+        box.appendChild(buildList(items));
+      }
+      Promise.all(destPromises).then(updateUI);
+    });
+  }
+
+  // Eventos
+  $("pdfv-prev").onclick = function(){ go(page - 1); };
+  $("pdfv-next").onclick = function(){ go(page + 1); };
+  $("pdfv-first").onclick = function(){ go(1); };
+  $("pdfv-last").onclick = function(){ go(pdf.numPages); };
+  $("pdfv-num").onchange = function(){ go(this.value); };
+  $("pdfv-zin").onclick = function(){ zoom(1.2); };
+  $("pdfv-zout").onclick = function(){ zoom(1/1.2); };
+  $("pdfv-fit").onclick = function(){ fitMode = true; render(page); };
+  $("pdfv-btnIdx").onclick = function(){ $("pdfv-side").classList.toggle("pdfv-hide"); if(fitMode) setTimeout(function(){ render(page); }, 50); };
+  document.addEventListener("keydown", function(e){
+    if(!pdf || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    var r = $("pdfv-app").getBoundingClientRect();
+    if(r.bottom < 0 || r.top > window.innerHeight) return;  // solo si el visor est\u00e1 en pantalla
+    if(e.key === "ArrowRight" || e.key === "PageDown") go(page + 1);
+    if(e.key === "ArrowLeft"  || e.key === "PageUp")   go(page - 1);
+  });
+  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ if(pdf && fitMode) render(page); }, 200); });
+  if(window.innerWidth <= 700) $("pdfv-side").classList.add("pdfv-hide");
+
+  // ---- Abrir en una p\u00e1gina desde otro lugar ----
+  // Enlace:   #catalogo-p57   (o  https://tu-sitio/pagina#catalogo-p57)
+  // Script:   window.pdfvGo(57)
+  var startPage = null;
+  function pageFromHash(){ var m = /catalogo-p(\d+)/.exec(location.hash); return m ? parseInt(m[1], 10) : null; }
+  function scrollToViewer(){ ($("pdfv-sec") || $("pdfv-app")).scrollIntoView({behavior:"smooth", block:"start"}); }
+  window.pdfvGo = function(n){
+    scrollToViewer();
+    if(pdf) go(n); else startPage = n;
+  };
+  window.addEventListener("hashchange", function(){ var n = pageFromHash(); if(n){ window.pdfvGo(n); try{ history.replaceState(null, "", location.pathname + location.search); }catch(err){} } });
+
+  // Carga
+  lib.getDocument(PDF_URL).promise.then(function(doc){
+    pdf = doc;
+    $("pdfv-total").textContent = pdf.numPages;
+    $("pdfv-num").max = pdf.numPages;
+    $("pdfv-msg").style.display = "none"; canvas.style.display = "block";
+    render(pageFromHash() || startPage || 1); buildTOC();
+    if(pageFromHash()){ scrollToViewer(); try{ history.replaceState(null, "", location.pathname.replace(/\/index\.html?$/i, "/") + location.search); }catch(err){} }
+  }).catch(function(err){
+    $("pdfv-msg").innerHTML = "No se pudo abrir el PDF.<br><small>Verifica la URL y que el servidor permita acceso (CORS).<br>" + (err && err.message ? err.message : "") + "</small>";
+    $("pdfv-toc").textContent = "\u2014";
+  });
+})();
+</script>
+<!-- ===================== FIN VISOR PDF ===================== -->
