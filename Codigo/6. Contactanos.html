@@ -2,7 +2,7 @@
 <div id="mhk">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
-    #mhk{--naranja:#F37021;--negro:#0b0b0b;--blanco:#ffffff;--gris:#151515;
+    #mhk{--naranja:#F37021;--negro:#0b0b0b;--blanco:#ffffff;--gris:#151515;--verde:#25D366;
       font-family:'Poppins',system-ui,Arial,sans-serif;background:var(--negro);color:var(--blanco);
       padding:56px 16px 64px;box-sizing:border-box;width:100%;}
     #mhk *{box-sizing:border-box;margin:0;padding:0;}
@@ -30,10 +30,15 @@
     #mhk .mhk-ico{flex-shrink:0;width:38px;height:38px;border-radius:10px;background:rgba(243,112,33,.12);color:var(--naranja);
       display:flex;align-items:center;justify-content:center;}
     #mhk .mhk-ico svg{width:19px;height:19px;}
+    #mhk .mhk-ico.mhk-ico-wa{background:rgba(37,211,102,.12);color:var(--verde);}
     #mhk .mhk-lbl{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:2px;}
+    #mhk .mhk-lbl small{font-size:10.5px;letter-spacing:1px;color:#9a9a9a;font-weight:400;}
     #mhk .mhk-val{font-size:14.5px;font-weight:300;line-height:1.6;color:#e6e6e6;}
     #mhk .mhk-val a{text-decoration:none;transition:color .2s;}
     #mhk .mhk-val a:hover{color:var(--naranja);}
+    #mhk .mhk-val a.mhk-wa-item{display:block;}
+    #mhk .mhk-val a.mhk-wa-item:hover{color:var(--verde);}
+    #mhk .mhk-wa-item small{font-size:12px;color:#9a9a9a;margin-left:6px;}
 
     /* Horario */
     #mhk .mhk-status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:20px;
@@ -44,8 +49,7 @@
     #mhk .mhk-status.mhk-closed{background:rgba(243,112,33,.15);color:var(--naranja);}
     #mhk .mhk-status.mhk-closed i{background:var(--naranja);}
     @keyframes mhkPulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0);}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}}
-    #mhk table{width:100%;border-collapse:collapse;font-size:14.5px;}
-    #mhk table{color:var(--blanco);}
+    #mhk table{width:100%;border-collapse:collapse;font-size:14.5px;color:var(--blanco);}
     #mhk td{padding:8px 10px;border-bottom:1px solid #262626;color:var(--blanco);font-family:inherit;}
     #mhk td:first-child{font-weight:600;}
     #mhk td:last-child{text-align:right;font-weight:300;color:#e6e6e6;}
@@ -57,10 +61,11 @@
     /* Redes */
     #mhk .mhk-soc{display:flex;flex-direction:column;gap:12px;}
     #mhk .mhk-soc a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:10px 14px;border-radius:12px;
-      border:2px solid #2a2a2a;font-weight:600;font-size:14.5px;transition:all .25s;}
-    #mhk .mhk-soc a span.mhk-si{width:34px;height:34px;border-radius:9px;background:var(--naranja);color:var(--negro);
+      border:2px solid #2a2a2a;font-weight:600;font-size:14.5px;transition:all .25s;cursor:pointer;}
+    #mhk .mhk-soc a span.mhk-si{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--naranja);color:var(--negro);
       display:flex;align-items:center;justify-content:center;transition:all .25s;}
     #mhk .mhk-soc a svg{width:18px;height:18px;}
+    #mhk .mhk-soc a .mhk-sub{display:block;font-size:11.5px;font-weight:300;color:#9a9a9a;}
     #mhk .mhk-soc a:hover{border-color:var(--naranja);color:var(--naranja);transform:translateX(5px);}
     #mhk .mhk-soc a:hover span.mhk-si{background:var(--blanco);}
 
@@ -72,10 +77,25 @@
     #mhk .mhk-go:hover{background:var(--blanco);}
 
     /* Bot&#243;n flotante de WhatsApp */
-    #mhk .mhk-wa{position:fixed;right:20px;bottom:20px;z-index:9999;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;
-      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s;}
+    #mhk .mhk-wa{position:fixed;right:20px;bottom:20px;z-index:9999;width:58px;height:58px;border-radius:50%;background:var(--verde);color:#fff;
+      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s;cursor:pointer;}
     #mhk .mhk-wa:hover{transform:scale(1.1);}
     #mhk .mhk-wa svg{width:30px;height:30px;}
+
+    /* Men&#250; para elegir n&#250;mero de WhatsApp */
+    #mhk .mhk-wa-menu{position:fixed;right:20px;bottom:90px;z-index:9999;width:270px;max-width:calc(100vw - 40px);background:var(--gris);
+      border:2px solid var(--verde);border-radius:14px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.55);
+      opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;}
+    #mhk .mhk-wa-menu.mhk-show{opacity:1;visibility:visible;transform:none;}
+    #mhk .mhk-wa-mh{font-weight:800;font-size:15px;margin-bottom:10px;padding:0 4px;}
+    #mhk .mhk-wa-mh small{display:block;font-weight:300;font-size:12px;color:#aaa;}
+    #mhk .mhk-wa-opt{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;text-decoration:none;transition:background .2s;}
+    #mhk .mhk-wa-opt:hover{background:#232323;}
+    #mhk .mhk-wa-opt i{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;
+      display:flex;align-items:center;justify-content:center;}
+    #mhk .mhk-wa-opt i svg{width:18px;height:18px;}
+    #mhk .mhk-wa-opt b{display:block;font-size:14px;font-weight:600;}
+    #mhk .mhk-wa-opt em{display:block;font-style:normal;font-size:12.5px;color:#bbb;font-weight:300;}
 
     @media(max-width:980px){
       #mhk .mhk-grid{grid-template-columns:1fr 1fr;}
@@ -149,8 +169,7 @@
           <a id="mhk-fb" href="#" target="_blank" rel="noopener"><span class="mhk-si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3.1h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.9v3.1h2.6V21h3z"/></svg></span>Facebook</a>
           <a id="mhk-ig" href="#" target="_blank" rel="noopener"><span class="mhk-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>Instagram</a>
           <a id="mhk-tt" href="#" target="_blank" rel="noopener"><span class="mhk-si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 3.9v2.6c-1.4.1-2.7-.3-4-1.1v5.9c0 3.6-2.7 6.1-6 6.1-3.3 0-5.9-2.6-5.9-5.8 0-3.6 3.2-6.4 7.1-5.8v2.8c-1.9-.5-3.9.7-3.9 2.9 0 1.6 1.3 2.9 2.9 2.9 1.7 0 3-1.2 3-3.3V3h2.8z"/></svg></span>TikTok</a>
-          <a id="mhk-wa" href="#" target="_blank" rel="noopener"><span class="mhk-si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2.1-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>WhatsApp
-          "Solo Mensajes"</a>
+          <a id="mhk-wa-soc" href="#" target="_blank" rel="noopener"><span class="mhk-si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2.1-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span><span>WhatsApp<span class="mhk-sub">Solo mensajes</span></span></a>
         </div>
       </div>
     </div>
@@ -163,36 +182,90 @@
     </div>
   </div>
 
-  <!-- Bot&#243;n flotante de WhatsApp (se oculta si no pones n&#250;mero) -->
+  <!-- Men&#250; para elegir a qu&#233; WhatsApp escribir (se abre con el bot&#243;n flotante) -->
+  <div class="mhk-wa-menu" id="mhk-wa-menu">
+    <div class="mhk-wa-mh">Escr&iacute;benos por WhatsApp<small>Elige un n&uacute;mero &middot; solo mensajes</small></div>
+    <div id="mhk-wa-opts"></div>
+  </div>
+
+  <!-- Bot&#243;n flotante de WhatsApp -->
   <a class="mhk-wa" id="mhk-wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2.1-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 </div>
 
 <script>
 (function(){
   /* ============ CONFIGURACI\u00d3N: pon aqu\u00ed tus enlaces ============ */
-  var FACEBOOK  = "https://www.facebook.com/maderasyherrajes";   // ej. "https://www.facebook.com/maderas_y_herrajes"
-  var INSTAGRAM = "https://www.instagram.com/mhhomedesign";   // ej. "https://www.instagram.com/maderasyherrajes"
-  var TIKTOK    = "https://www.tiktok.com/@maderas_y_herrajes";   // ej. "https://www.tiktok.com/@mhhomedesign"
-  var WHATSAPP  = "528332512854";   // solo n\u00fameros con 52 al inicio, ej. "528332217747"
+  var FACEBOOK  = "https://www.facebook.com/maderasyherrajes";
+  var INSTAGRAM = "https://www.instagram.com/mhhomedesign";
+  var TIKTOK    = "https://www.tiktok.com/@maderas_y_herrajes";
+
+  /* WhatsApp: 52 + 10 d\u00edgitos (sin espacios). La etiqueta es opcional
+     (ej. "Ventas", "Cotizaciones", "Proyectos"). Si un n\u00famero no est\u00e1
+     completo, simplemente no se muestra. */
+  var WHATSAPPS = [
+    { numero: "528332512854", etiqueta: "Ventas 1" },
+    { numero: "528338505956", etiqueta: "Ventas 2" },
+    { numero: "528332809652", etiqueta: "Ventas 3" }
+  ];
   var MENSAJE_WA = "Hola, me gustar\u00eda informaci\u00f3n sobre sus productos.";
   /* ============================================================ */
+
+  var WA_SVG = document.querySelector("#mhk-wa-float svg").outerHTML;
 
   function setLink(id, url){ var a = document.getElementById(id); if(!a) return;
     if(url){ a.href = url; } else { a.style.display = "none"; } }
   setLink("mhk-fb", FACEBOOK);
   setLink("mhk-ig", INSTAGRAM);
   setLink("mhk-tt", TIKTOK);
-  var wa = WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAJE_WA) : "";
-  setLink("mhk-wa", wa);
-  setLink("mhk-wa-float", wa);
-  if(!FACEBOOK && !INSTAGRAM && !TIKTOK && !WHATSAPP){
+
+  // ---- WhatsApp ----
+  function limpia(n){ return String(n || "").replace(/\D/g, ""); }
+  function formato(n){ var d = n.slice(-10); return d.slice(0,3) + " " + d.slice(3,6) + " " + d.slice(6); }
+  function waURL(n){ return "https://wa.me/" + n + "?text=" + encodeURIComponent(MENSAJE_WA); }
+  function esc(t){ var s = document.createElement("span"); s.textContent = t; return s.innerHTML; }
+
+  var lista = WHATSAPPS.map(function(w){ return { n: limpia(w.numero), e: w.etiqueta || "" }; })
+                       .filter(function(w){ return w.n.length === 12 && w.n.indexOf("52") === 0; });
+
+
+  // 2) Men\u00fa flotante para elegir n\u00famero
+  document.getElementById("mhk-wa-opts").innerHTML = lista.map(function(w){
+    return '<a class="mhk-wa-opt" href="' + waURL(w.n) + '" target="_blank" rel="noopener"><i>' + WA_SVG + '</i>' +
+           '<span><b>' + esc(w.e || "WhatsApp") + '</b><em>' + formato(w.n) + '</em></span></a>';
+  }).join("");
+
+  // 3) Bot\u00f3n de WhatsApp en Redes: cada clic manda a uno de los n\u00fameros al azar
+  var socWa = document.getElementById("mhk-wa-soc");
+  if(!lista.length){ socWa.style.display = "none"; }
+  else {
+    var azar = function(){ socWa.href = waURL(lista[Math.floor(Math.random() * lista.length)].n); };
+    azar();
+    socWa.addEventListener("click", azar);
+  }
+
+  var menu = document.getElementById("mhk-wa-menu");
+  var flot = document.getElementById("mhk-wa-float");
+
+  if(!lista.length){
+    flot.style.display = "none";
+  } else if(lista.length === 1){
+    flot.href = waURL(lista[0].n);   // un solo n\u00famero: va directo al chat
+  } else {
+    flot.removeAttribute("target");
+    var toggle = function(e){ e.preventDefault(); e.stopPropagation(); menu.classList.toggle("mhk-show"); };
+    flot.addEventListener("click", toggle);
+    document.addEventListener("click", function(e){ if(!menu.contains(e.target)) menu.classList.remove("mhk-show"); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") menu.classList.remove("mhk-show"); });
+  }
+
+  if(!FACEBOOK && !INSTAGRAM && !TIKTOK){
     document.querySelector("#mhk .mhk-soc").innerHTML = '<p style="color:#888;font-size:14px">Agrega tus enlaces en la configuraci\u00f3n del c\u00f3digo.</p>';
   }
 
-  // Abierto / cerrado seg\u00fan la hora de Tampico
+  // ---- Abierto / cerrado seg\u00fan la hora de Tampico ----
   var HORARIO = {0:null, 1:[8,18], 2:[8,18], 3:[8,18], 4:[8,18], 5:[8,18], 6:[8,16]};
   function update(){
-    var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Mexico_City", weekday:"short", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(new Date());
+    var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Monterrey", weekday:"short", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(new Date());
     var get = function(t){ return (parts.find(function(p){ return p.type === t; }) || {}).value; };
     var day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
     var h = parseInt(get("hour"), 10) % 24 + parseInt(get("minute"), 10) / 60;
